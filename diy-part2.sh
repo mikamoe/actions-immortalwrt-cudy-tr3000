@@ -18,3 +18,10 @@ sed -i 's/192.168.1.1/192.168.39.1/g' package/base-files/files/bin/config_genera
 
 # Modify hostname
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
+
+# Workaround for immortalwrt/packages issue #2022: rust 1.96.0 is configured
+# with llvm.download-ci-llvm=true, but the matching rust-dev CI artifact has
+# been deleted upstream (404), which breaks the rust [host] build.
+# Disable it so LLVM is built locally instead.
+sed -i 's/--set=llvm\.download-ci-llvm=true/--set=llvm.download-ci-llvm=false/' feeds/packages/lang/rust/Makefile
+grep -n 'download-ci-llvm' feeds/packages/lang/rust/Makefile
